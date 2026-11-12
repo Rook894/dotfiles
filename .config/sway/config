@@ -119,6 +119,7 @@ exec_always systemctl --user restart waybar.service
 for_window [app_id="qalculate-gtk"] floating enable
 for_window [app_id="thunar" title="File Operation Progress"] floating enable, resize set 500 200, move position 20 20
 for_window [app_id="firefox" title="Picture-in-Picture"] floating enable, sticky enable
+for_window [app_id="media-downloader" title="Media Downloader"] resize set 820 540
 
 ### Key bindings
 #
@@ -154,6 +155,7 @@ set $mediaPositionStep 5
 #
     # Start a terminal
     $bind $mod+Return exec $term
+    $bind $mod+Shift+Return exec $term -e tmux new-session -A -s main
 
     # Kill focused window
     $bind $mod+Shift+q kill
