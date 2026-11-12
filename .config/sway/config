@@ -116,10 +116,15 @@ exec_always systemctl --user restart waybar.service
 # swaymsg -t get_tree
 # to get a list of windows
 
-for_window [app_id="qalculate-gtk"] floating enable
-for_window [app_id="thunar" title="File Operation Progress"] floating enable, resize set 500 200, move position 20 20
-for_window [app_id="firefox" title="Picture-in-Picture"] floating enable, sticky enable
-for_window [app_id="media-downloader" title="Media Downloader"] resize set 820 540
+for_window {
+    [app_id="media-downloader" title="Media Downloader"] resize set 820 540
+    [app_id="firefox" title="Picture-in-Picture"] floating enable, sticky enable
+    [app_id="firefox"] inhibit_idle fullscreen
+    [app_id="mpv"] inhibit_idle fullscreen
+    [app_id="thunar" title="File Operation Progress"] floating enable, resize set 500 200, move position 20 20
+    [app_id="qalculate-gtk"] floating enable
+    [title="(?:Open|Save) (?:File|Folder|As)"] floating enable, resize set width 1030 height 710
+}
 
 ### Key bindings
 #
