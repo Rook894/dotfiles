@@ -27,6 +27,8 @@
         "on-click": "activate",
         "active-only": false,
         "all-outputs": true,
+        "disable-scroll": true,
+        "disable-click": true,
         "format": "{name}",
         "format-icons": {
             "urgent": "",
